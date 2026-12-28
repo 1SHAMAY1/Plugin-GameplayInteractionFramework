@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
 #include "FunctionLibraries/InteractionFunctionLibrary.h"
 #include "Interfaces/InteractionInstigator.h"
 #include "GameFramework/Actor.h"

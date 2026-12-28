@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
 #include "Components/InteractionDetectorComponent.h"
 #include "Components/InteractableComponent.h"
 #include "Interfaces/InteractableTarget.h"
@@ -146,21 +148,18 @@ void UInteractionDetectorComponent::GetViewPoint(FVector& OutLocation, FRotator&
 		return;
 	}
 
-	// 1. Check if owner implements IInteractionInstigator
 	if (OwnerActor->GetClass()->ImplementsInterface(UInteractionInstigator::StaticClass()))
 	{
 		IInteractionInstigator::Execute_GetInteractionViewPoint(OwnerActor, OutLocation, OutRotation);
 		return;
 	}
 
-	// 2. Check PlayerController
 	if (APlayerController* PC = Cast<APlayerController>(OwnerActor))
 	{
 		PC->GetPlayerViewPoint(OutLocation, OutRotation);
 		return;
 	}
 
-	// 3. Check Pawn controller or camera
 	if (APawn* Pawn = Cast<APawn>(OwnerActor))
 	{
 		if (APlayerController* PawnPC = Cast<APlayerController>(Pawn->GetController()))

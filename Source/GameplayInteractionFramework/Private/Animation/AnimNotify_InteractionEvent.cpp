@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
 #include "Animation/AnimNotify_InteractionEvent.h"
 #include "Components/InteractionDetectorComponent.h"
 #include "Components/InteractableComponent.h"
@@ -29,13 +31,11 @@ void UAnimNotify_InteractionEvent::Notify(USkeletalMeshComponent* MeshComp, UAni
 		return;
 	}
 
-	// 1. Dispatch to InteractionDetectorComponent if present (Player / Instigator)
 	if (UInteractionDetectorComponent* DetectorComp = OwnerActor->FindComponentByClass<UInteractionDetectorComponent>())
 	{
 		DetectorComp->HandleInteractionEvent(EventTag);
 	}
 
-	// 2. Dispatch to InteractableComponent if present (Target / Prop)
 	if (UInteractableComponent* InteractableComp = OwnerActor->FindComponentByClass<UInteractableComponent>())
 	{
 		InteractableComp->HandleInteractionEvent(EventTag);

@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
 #include "Misc/AutomationTest.h"
 #include "Subsystems/InteractionPersistenceSubsystem.h"
 #include "Components/InteractableComponent.h"
@@ -8,7 +10,6 @@
 #include "GameFramework/Actor.h"
 #include "Components/SceneComponent.h"
 
-// 1. Persistence Subsystem Ledger Creation & Query Test
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FPersistenceSubsystemLedgerTest, "GameplayInteractionFramework.Persistence.SubsystemLedger", EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::ProductFilter)
 
 bool FPersistenceSubsystemLedgerTest::RunTest(const FString& Parameters)
@@ -47,7 +48,6 @@ bool FPersistenceSubsystemLedgerTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-// 2. Stream-In Hydration Test
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FStreamInHydrationTest, "GameplayInteractionFramework.Persistence.StreamInHydration", EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::ProductFilter)
 
 bool FStreamInHydrationTest::RunTest(const FString& Parameters)
@@ -102,7 +102,6 @@ bool FStreamInHydrationTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-// 3. Metroidvania Scoped Persistence Test (4 Players, 4 Missions)
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FMetroidvaniaScopedPersistenceTest, "GameplayInteractionFramework.Persistence.MetroidvaniaScoped", EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::ProductFilter)
 
 bool FMetroidvaniaScopedPersistenceTest::RunTest(const FString& Parameters)
@@ -150,7 +149,6 @@ bool FMetroidvaniaScopedPersistenceTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-// 4. Cross-Level Multi-Switch Coordination Test (4 Switches Across 4 Levels)
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCrossLevelMultiSwitchCoordinationTest, "GameplayInteractionFramework.Persistence.MultiSwitchCoordination", EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::ProductFilter)
 
 bool FCrossLevelMultiSwitchCoordinationTest::RunTest(const FString& Parameters)

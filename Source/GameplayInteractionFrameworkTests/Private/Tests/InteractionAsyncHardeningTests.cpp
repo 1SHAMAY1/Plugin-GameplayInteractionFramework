@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
 #include "Misc/AutomationTest.h"
 #include "Components/InteractableComponent.h"
 #include "Components/InteractionDetectorComponent.h"
@@ -8,7 +10,6 @@
 #include "Components/SceneComponent.h"
 #include "Engine/World.h"
 
-// 1. Lease Timeout Test (TTL Anti-Starvation)
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FInteractionLeaseTimeoutTest, "GameplayInteractionFramework.Hardening.LeaseTimeout", EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::ProductFilter)
 
 bool FInteractionLeaseTimeoutTest::RunTest(const FString& Parameters)
@@ -55,7 +56,6 @@ bool FInteractionLeaseTimeoutTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-// 2. Instigator Disconnect / Crash Cleanup Test
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FInteractionInstigatorDisconnectCrashTest, "GameplayInteractionFramework.Hardening.InstigatorDisconnectCrash", EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::ProductFilter)
 
 bool FInteractionInstigatorDisconnectCrashTest::RunTest(const FString& Parameters)
@@ -146,7 +146,6 @@ bool FInteractionAsyncCommitSuccessTest::RunTest(const FString& Parameters)
 
 		const FGuid TxId = FGuid::NewGuid();
 
-		// Phase 1 -> Phase 2: Begin async interaction
 		const bool bBeginOk = Comp->BeginAsyncInteraction(TxId, Player1);
 		TestTrue(TEXT("BeginAsyncInteraction should succeed"), bBeginOk);
 		TestEqual(TEXT("State should be PendingCommit"), Comp->InteractionState.StateTag, InteractionNativeTags::State_PendingCommit.GetTag());
@@ -165,7 +164,6 @@ bool FInteractionAsyncCommitSuccessTest::RunTest(const FString& Parameters)
 		const EInteractionValidationResult ValResult = Comp->EvaluateEligibility(P2Context, FailureTags);
 		TestEqual(TEXT("Comp in PendingCommit must reject other players with TargetBusy"), ValResult, EInteractionValidationResult::TargetBusy);
 
-		// Phase 3A: Commit async interaction on success
 		const bool bCommitOk = Comp->CommitAsyncInteraction(TxId, Player1);
 		TestTrue(TEXT("CommitAsyncInteraction should succeed"), bCommitOk);
 		TestEqual(TEXT("State should now be Completed"), Comp->InteractionState.StateTag, InteractionNativeTags::State_Completed.GetTag());
@@ -222,7 +220,6 @@ bool FInteractionAsyncRollbackTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-// 5. Idempotent Transaction Identity Test
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FInteractionIdempotentTransactionTest, "GameplayInteractionFramework.Hardening.IdempotentTransaction", EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::ProductFilter)
 
 bool FInteractionIdempotentTransactionTest::RunTest(const FString& Parameters)
@@ -268,7 +265,6 @@ bool FInteractionIdempotentTransactionTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-// 6. Blueprint Async Action Node Lifecycle Test
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FInteractionAsyncActionNodeTest, "GameplayInteractionFramework.Hardening.AsyncActionNode", EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::ProductFilter)
 
 bool FInteractionAsyncActionNodeTest::RunTest(const FString& Parameters)

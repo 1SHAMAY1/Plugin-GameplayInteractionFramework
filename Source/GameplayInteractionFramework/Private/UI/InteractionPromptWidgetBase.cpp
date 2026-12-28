@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
 #include "UI/InteractionPromptWidgetBase.h"
 #include "Subsystems/InteractionLocalPlayerSubsystem.h"
 #include "GameFramework/PlayerController.h"

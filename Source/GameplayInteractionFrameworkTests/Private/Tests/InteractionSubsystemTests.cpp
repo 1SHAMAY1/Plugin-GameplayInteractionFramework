@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
 #include "Misc/AutomationTest.h"
 #include "Subsystems/InteractionWorldSubsystem.h"
 #include "Subsystems/InteractionLocalPlayerSubsystem.h"
@@ -116,7 +118,6 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FFunctionLibraryMathTest, "GameplayInteractionF
 
 bool FFunctionLibraryMathTest::RunTest(const FString& Parameters)
 {
-	// 1. Scoring equation math test
 	// Dot = 1.0 (directly facing -> NormalizedDot = 1.0), Dist = 0.0 (NormalizedDist = 1.0), Priority = 0
 	// Score = (1.0 * 0.5) + (1.0 * 0.3) + 0.0 = 0.80
 	const float ScoreA = UInteractionFunctionLibrary::CalculateDirectionalScore(0.0f, 500.0f, 1.0f, 0, 0.5f, 0.3f, 0.2f);
@@ -127,7 +128,6 @@ bool FFunctionLibraryMathTest::RunTest(const FString& Parameters)
 	const float ScoreB = UInteractionFunctionLibrary::CalculateDirectionalScore(500.0f, 500.0f, -1.0f, 0, 0.5f, 0.3f, 0.2f);
 	TestNearlyEqual(TEXT("Opposite alignment score should be 0.0"), ScoreB, 0.0f, 0.01f);
 
-	// 2. Closest point search
 	TArray<FVector> Points = {
 		FVector(100.0f, 0.0f, 0.0f),
 		FVector(500.0f, 0.0f, 0.0f),
@@ -142,7 +142,6 @@ bool FFunctionLibraryMathTest::RunTest(const FString& Parameters)
 	TArray<FVector> EmptyPoints;
 	TestEqual(TEXT("Empty array returns INDEX_NONE"), UInteractionFunctionLibrary::FindClosestPointIndex(EmptyPoints, FVector::ZeroVector), INDEX_NONE);
 
-	// 3. Validation descriptions
 	const FText ValidDesc = UInteractionFunctionLibrary::GetValidationResultDescription(EInteractionValidationResult::Valid);
 	TestFalse(TEXT("Valid description should not be empty"), ValidDesc.IsEmpty());
 

@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
 #include "GameplayInteractionFrameworkModule.h"
 
 #if WITH_EDITOR
@@ -39,13 +41,11 @@ void FGameplayInteractionFrameworkModule::StartupModule()
 		const FVector2D Icon16(16.0f, 16.0f);
 		const FVector2D Icon64(64.0f, 64.0f);
 
-		// 1. UInteractableComponent
 		StyleSetInstance->Set("ClassIcon.InteractableComponent",
 			new FSlateImageBrush(StyleSetInstance->RootToContentDir(TEXT("Icons/InteractableComponent_16"), TEXT(".png")), Icon16));
 		StyleSetInstance->Set("ClassThumbnail.InteractableComponent",
 			new FSlateImageBrush(StyleSetInstance->RootToContentDir(TEXT("Icons/InteractableComponent_64"), TEXT(".png")), Icon64));
 
-		// 2. UInteractionDetectorComponent
 		StyleSetInstance->Set("ClassIcon.InteractionDetectorComponent",
 			new FSlateImageBrush(StyleSetInstance->RootToContentDir(TEXT("Icons/InteractionDetectorComponent_16"), TEXT(".png")), Icon16));
 		StyleSetInstance->Set("ClassThumbnail.InteractionDetectorComponent",

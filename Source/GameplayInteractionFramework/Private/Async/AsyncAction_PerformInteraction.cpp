@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
 #include "Async/AsyncAction_PerformInteraction.h"
 #include "Components/InteractionDetectorComponent.h"
 #include "Types/InteractionNativeTags.h"

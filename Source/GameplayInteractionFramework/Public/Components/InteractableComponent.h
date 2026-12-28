@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
 #pragma once
 
 #include "CoreMinimal.h"
@@ -128,7 +130,9 @@ public:
 	UPROPERTY(ReplicatedUsing = OnRep_InteractionState, BlueprintReadOnly, Category = "Interaction|State")
 	FInteractionReplicatedState InteractionState;
 
-	// Blueprint Assignable Delegates
+	/**
+	 * Blueprint Assignable Delegates
+	 */
 	UPROPERTY(BlueprintAssignable, Category = "Interaction|Events")
 	FOnInteractionStateChangedBP OnInteractionStateChangedBP;
 

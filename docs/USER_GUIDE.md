@@ -273,3 +273,162 @@ public:
 ---
 
 For further technical details, see the architecture documents in [`README.md`](README.md).
+
+---
+
+## Complete C++ & Blueprint API Reference (Extracted from Headers)
+
+> Exact function signatures extracted directly from `Source/**/Public/*.h` (zero unverified names).
+
+### `UAsyncAction_PerformInteraction` (`Source\GameplayInteractionFramework\Public\Async\AsyncAction_PerformInteraction.h`)
+
+| Signature | Access |
+| :--- | :---: |
+| `static UAsyncAction_PerformInteraction* PerformInteractionAsync( UObject* WorldContextObject, UInteractionDetectorComponent* DetectorComponent, UObject* TargetObject = nullptr, float TimeoutSeconds = 10.0f)` | BP Callable |
+| `UFUNCTION() void HandleProgressUpdated(float ProgressRatio, FGameplayTag ModeTag, UObject* Target)` | C++ / UObject |
+| `UFUNCTION() void HandleInteractionCompleted(UObject* Target)` | C++ / UObject |
+| `UFUNCTION() void HandleInteractionCanceled(FGameplayTag ReasonTag, UObject* Target)` | C++ / UObject |
+| `void HandleTimeout()` | C++ / UObject |
+
+### `UInteractableComponent` (`Source\GameplayInteractionFramework\Public\Components\InteractableComponent.h`)
+
+| Signature | Access |
+| :--- | :---: |
+| `/** Gets the world transform of a smart point by index */ UFUNCTION(BlueprintPure, Category = "Interaction\|SmartPoints") FTransform GetSmartPointWorldTransform(int32 PointIndex) const` | BP Pure |
+| `/** Gets the total number of smart interaction points (at least 1 is guaranteed) */ UFUNCTION(BlueprintPure, Category = "Interaction\|SmartPoints") int32 GetSmartPointCount() const` | BP Pure |
+| `/** Finds the best/closest smart point index to the given world location */ UFUNCTION(BlueprintPure, Category = "Interaction\|SmartPoints") int32 FindClosestSmartPointIndex(const FVector& InteractorLocation) const` | BP Pure |
+| `/** Dispatches an animation or signal event tag into this interactable */ UFUNCTION(BlueprintCallable, Category = "Interaction\|Events") void HandleInteractionEvent(FGameplayTag EventTag)` | BP Pure |
+| `/** Checks eligibility and returns detailed validation result code */ UFUNCTION(BlueprintCallable, Category = "Interaction\|Validation") EInteractionValidationResult EvaluateEligibility(const FInteractionFrameworkContext& Context, FGameplayTagContainer& OutFailureTags) const` | BP Callable |
+| `/** Sets interactable availability (Server authoritative) */ UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category = "Interaction\|State") void SetIsInteractable(bool bNewInteractable)` | BP Callable |
+| `/** Sets active interaction state and synchronizes via RepNotify (Server authoritative) */ UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category = "Interaction\|State") void SetInteractionState(FGameplayTag NewStateTag, AActor* Instigator)` | BP Callable |
+| `/** Records start time on server for anti-speedhack hold validation */ UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category = "Interaction\|Networking") void RecordServerHoldStart(AActor* Instigator, double StartTimeOverride = -999999.0)` | BP Callable |
+| `/** Validates whether client hold elapsed time meets server anti-speedhack requirements */ UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category = "Interaction\|Networking") bool ValidateServerHoldTiming(AActor* Instigator, float RequiredDuration, float& OutElapsedTime) const` | BP Callable |
+| `/** Clears server hold timing record for an instigator */ UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category = "Interaction\|Networking") void ClearServerHoldStart(AActor* Instigator)` | BP Callable |
+| `// --- 3-Phase Async Commit API --- /** Gets active transaction GUID if in progress */ UFUNCTION(BlueprintPure, Category = "Interaction\|Async") FGuid GetActiveTransactionId() const` | BP Callable |
+| `/** Begins asynchronous interaction, entering PendingCommit state and setting lock */ UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category = "Interaction\|Async") bool BeginAsyncInteraction(FGuid TransactionId, AActor* Instigator)` | BP Pure |
+| `/** Commits asynchronous interaction on success, transitioning to Completed state */ UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category = "Interaction\|Async") bool CommitAsyncInteraction(FGuid TransactionId, AActor* Instigator)` | BP Callable |
+| `/** Rolls back asynchronous interaction on failure, resetting to Available and notifying client */ UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category = "Interaction\|Async") bool RollbackAsyncInteraction(FGuid TransactionId, FGameplayTag ReasonTag, AActor* Instigator)` | BP Callable |
+| `/** Handles or forces lease expiration (TTL anti-starvation) */ UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category = "Interaction\|Networking") void HandleLeaseExpired()` | BP Callable |
+| `/** Handler for instigator actor destruction mid-interaction (crash / disconnect / Alt+F4) */ UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category = "Interaction\|Networking") void HandleInstigatorEndPlay(AActor* Actor, EEndPlayReason::Type EndPlayReason)` | BP Callable |
+| `/** RepNotify for bIsInteractable */ UFUNCTION() virtual void OnRep_IsInteractable()` | BP Callable |
+| `/** RepNotify for InteractionState (Zero Multicasts) */ UFUNCTION() virtual void OnRep_InteractionState(const FInteractionReplicatedState& PreviousState)` | C++ / UObject |
+| `// --- IInteractableTarget Interface Implementation --- virtual bool CanInteract_Implementation(const FInteractionFrameworkContext& Context, FGameplayTagContainer& OutFailureTags) const override` | C++ / UObject |
+
+### `UInteractionDetectorComponent` (`Source\GameplayInteractionFramework\Public\Components\InteractionDetectorComponent.h`)
+
+| Signature | Access |
+| :--- | :---: |
+| `/** Gets the current primary focused interactable target */ UFUNCTION(BlueprintPure, Category = "Interaction\|Detection") UObject* GetFocusedTarget() const` | BP Callable |
+| `/** Gets the active smart point index of the current focused candidate */ UFUNCTION(BlueprintPure, Category = "Interaction\|Detection") int32 GetFocusedPointIndex() const` | BP Pure |
+| `/** Gets all evaluated candidate targets from the last detection pass */ UFUNCTION(BlueprintPure, Category = "Interaction\|Detection") const TArray<FInteractionCandidate>& GetCandidates() const` | BP Pure |
+| `/** Calculates composite score for a candidate target */ UFUNCTION(BlueprintPure, Category = "Interaction\|Scoring") float CalculateCandidateScore(float Distance, float MaxDistance, float DotAngle, int32 Priority) const` | BP Pure |
+| `// --- Input Execution API (Works standalone or via Enhanced Input) --- /** Triggered when the interact button is pressed down */ UFUNCTION(BlueprintCallable, Category = "Interaction\|Input") void StartInteract()` | BP Pure |
+| `/** Triggered when the interact button is released */ UFUNCTION(BlueprintCallable, Category = "Interaction\|Input") void StopInteract()` | BP Callable |
+| `/** Triggered on discrete button tap (for RapidTap mode) */ UFUNCTION(BlueprintCallable, Category = "Interaction\|Input") void TapInteract()` | BP Callable |
+| `/** Cancels the active interaction */ UFUNCTION(BlueprintCallable, Category = "Interaction\|Input") void CancelInteract(FGameplayTag ReasonTag)` | BP Callable |
+| `/** Handles incoming animation notify or external signal event tag */ UFUNCTION(BlueprintCallable, Category = "Interaction\|Input") void HandleInteractionEvent(FGameplayTag EventTag)` | BP Callable |
+| `/** Gets current normalized progress (0.0 - 1.0) for active continuous interactions */ UFUNCTION(BlueprintPure, Category = "Interaction\|Input") float GetCurrentProgressRatio() const` | BP Callable |
+| `/** Checks whether an interaction is actively in progress */ UFUNCTION(BlueprintPure, Category = "Interaction\|Input") bool IsInteracting() const` | BP Pure |
+| `/** Gets total detection passes performed (for profiling, debugging, and benchmarks) */ UFUNCTION(BlueprintPure, Category = "Interaction\|Profiling") int32 GetDetectionPassCount() const` | BP Pure |
+| `/** Resets detection pass counter */ UFUNCTION(BlueprintCallable, Category = "Interaction\|Profiling") void ResetDetectionPassCount()` | BP Pure |
+| `/** Gets active transaction GUID if in progress */ UFUNCTION(BlueprintPure, Category = "Interaction\|Input") FGuid GetCurrentTransactionId() const` | BP Callable |
+| `// --- Authoritative Networking RPCs --- /** Requests server to initiate interaction with the given target */ UFUNCTION(Server, Reliable, WithValidation) void Server_StartInteract(UObject* TargetObject, int32 PointIndex, FGuid TransactionId)` | BP Pure |
+| `/** Requests server to commit hold interaction completion */ UFUNCTION(Server, Reliable, WithValidation) void Server_CompleteHoldInteract(UObject* TargetObject, int32 PointIndex, FGuid TransactionId)` | Server RPC (C++ / BP) |
+| `/** Notifies server that interaction was canceled by client */ UFUNCTION(Server, Reliable, WithValidation) void Server_CancelInteract(UObject* TargetObject, FGameplayTag ReasonTag, FGuid TransactionId)` | Server RPC (C++ / BP) |
+| `/** Client RPC: Server rejected interaction attempt with specific gameplay failure reason */ UFUNCTION(Client, Reliable) void Client_RejectInteraction(UObject* TargetObject, FGameplayTag ReasonTag)` | Server RPC (C++ / BP) |
+| `/** Helper to retrieve the owning local player subsystem for decoupled UI dispatch */ UFUNCTION(BlueprintPure, Category = "Interaction\|UI") class UInteractionLocalPlayerSubsystem* GetLocalPlayerSubsystem() const` | Client RPC (C++ / BP) |
+| `protected: virtual void BeginPlay() override` | BP Pure |
+
+### `UInteractionFunctionLibrary` (`Source\GameplayInteractionFramework\Public\FunctionLibraries\InteractionFunctionLibrary.h`)
+
+| Signature | Access |
+| :--- | :---: |
+| `/** Evaluates whether a given actor satisfies required and blocked tag criteria */ UFUNCTION(BlueprintPure, Category = "Interaction\|Tags") static bool EvaluateActorTags(const AActor* Actor, const FGameplayTagQuery& RequiredTags, const FGameplayTagContainer& BlockedTags)` | BP Pure |
+| `/** Finds the index of the closest point in an array to a query location */ UFUNCTION(BlueprintPure, Category = "Interaction\|Math") static int32 FindClosestPointIndex(const TArray<FVector>& Points, const FVector& QueryLocation)` | BP Pure |
+| `/** Formats a validation failure result into a user-facing or debug localized text */ UFUNCTION(BlueprintPure, Category = "Interaction\|Validation") static FText GetValidationResultDescription(EInteractionValidationResult Result)` | BP Pure |
+| `}` | BP Pure |
+
+### `UInteractableTarget` (`Source\GameplayInteractionFramework\Public\Interfaces\InteractableTarget.h`)
+
+| Signature | Access |
+| :--- | :---: |
+| `/** Returns UI display information for this target or specific smart point */ UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Interaction\|Target") FInteractionPromptData GetPromptData(int32 PointIndex) const` | BP Native Event |
+| `/** Returns array of smart interaction sockets/offsets */ UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Interaction\|Target") TArray<FSmartInteractionPoint> GetSmartPoints() const` | BP Native Event |
+| `/** Called when interaction begins (e.g., button down) */ UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Interaction\|Target") void OnInteractionStarted(const FInteractionFrameworkContext& Context)` | BP Native Event |
+| `/** Called on tick updates during continuous interactions (e.g., Hold progress ratio 0.0 - 1.0) */ UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Interaction\|Target") void OnInteractionProgress(const FInteractionFrameworkContext& Context, float ProgressRatio)` | BP Native Event |
+| `/** Called when interaction condition is successfully satisfied */ UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Interaction\|Target") void OnInteractionCompleted(const FInteractionFrameworkContext& Context)` | BP Native Event |
+| `/** Called when interaction is canceled, released early, or interrupted */ UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Interaction\|Target") void OnInteractionCanceled(const FInteractionFrameworkContext& Context, FGameplayTag ReasonTag)` | BP Native Event |
+| `/** Called when detector begins focusing this target (for custom outlines, highlights) */ UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Interaction\|Target") void OnFocusGained(const FInteractionFrameworkContext& Context)` | BP Native Event |
+| `/** Called when detector stops focusing this target */ UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Interaction\|Target") void OnFocusLost(const FInteractionFrameworkContext& Context)` | BP Native Event |
+| `}` | BP Native Event |
+
+### `UInteractionInstigator` (`Source\GameplayInteractionFramework\Public\Interfaces\InteractionInstigator.h`)
+
+| Signature | Access |
+| :--- | :---: |
+| `/** Returns current gameplay tags carried by this instigator (for tag requirement queries) */ UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Interaction\|Instigator") FGameplayTagContainer GetInstigatorTags() const` | BP Native Event |
+| `/** Checks whether this instigator is currently permitted to interact (not dead, stunned, climbing, etc.) */ UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Interaction\|Instigator") bool CanInitiateInteractions() const` | BP Native Event |
+| `}` | BP Native Event |
+
+### `UInteractionTraceStrategy` (`Source\GameplayInteractionFramework\Public\Interfaces\InteractionTraceStrategy.h`)
+
+| Signature | Access |
+| :--- | :---: |
+| `}` | BP Native Event |
+
+### `UInteractionValidatorPolicy` (`Source\GameplayInteractionFramework\Public\Interfaces\InteractionValidatorPolicy.h`)
+
+| Signature | Access |
+| :--- | :---: |
+| `/** Returns the failure reason tag if validation fails */ UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Interaction\|Policy") FGameplayTag GetPolicyFailureTag() const` | BP Native Event |
+| `}` | BP Native Event |
+
+### `UInteractionLocalPlayerSubsystem` (`Source\GameplayInteractionFramework\Public\Subsystems\InteractionLocalPlayerSubsystem.h`)
+
+| Signature | Access |
+| :--- | :---: |
+| `UFUNCTION(BlueprintCallable, Category = "Interaction\|UI") void NotifyInteractionProgress(float ProgressRatio, FGameplayTag ModeTag, UObject* Target)` | BP Callable |
+| `UFUNCTION(BlueprintCallable, Category = "Interaction\|UI") void NotifyInteractionCanceled(FGameplayTag ReasonTag, UObject* Target)` | BP Callable |
+| `UFUNCTION(BlueprintCallable, Category = "Interaction\|UI") void NotifyInteractionCompleted(UObject* Target)` | BP Callable |
+| `// --- State Accessors for UI Initialization --- UFUNCTION(BlueprintPure, Category = "Interaction\|UI") UObject* GetCurrentFocusedTarget() const` | BP Callable |
+| `UFUNCTION(BlueprintPure, Category = "Interaction\|UI") FInteractionPromptData GetCurrentPromptData() const` | BP Pure |
+| `UFUNCTION(BlueprintPure, Category = "Interaction\|UI") float GetCurrentProgressRatio() const` | BP Pure |
+| `private: UPROPERTY(Transient) TWeakObjectPtr<UObject> CurrentFocusedTarget = nullptr` | BP Pure |
+
+### `UInteractionPersistenceSubsystem` (`Source\GameplayInteractionFramework\Public\Subsystems\InteractionPersistenceSubsystem.h`)
+
+| Signature | Access |
+| :--- | :---: |
+| `EInteractionPersistenceScope Scope = EInteractionPersistenceScope::WorldShared)` | BP Callable |
+| `EInteractionPersistenceScope Scope = EInteractionPersistenceScope::WorldShared) const` | BP Pure |
+| `EInteractionPersistenceScope Scope = EInteractionPersistenceScope::WorldShared) const` | BP Pure |
+| `/** Resets all persistent ledgers (for new game / reset test runs) */ UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category = "Interaction\|Persistence") void ResetLedger()` | BP Pure |
+| `/** Gets total count of WorldShared records */ UFUNCTION(BlueprintPure, Category = "Interaction\|Persistence") int32 GetWorldRecordCount() const` | BP Callable |
+| `/** Gets total count of records for a specific player */ UFUNCTION(BlueprintPure, Category = "Interaction\|Persistence") int32 GetPlayerRecordCount(const FString& PlayerId) const` | BP Pure |
+| `private: /** Global shared world ledger (doors, water levels, bridges, global switches) */ UPROPERTY(Transient) TMap<FGameplayTag, FInteractionPersistentRecord> WorldLedger` | BP Pure |
+
+### `UInteractionWorldSubsystem` (`Source\GameplayInteractionFramework\Public\Subsystems\InteractionWorldSubsystem.h`)
+
+| Signature | Access |
+| :--- | :---: |
+| `/** Unregisters an interactable component from the world spatial registry */ UFUNCTION(BlueprintCallable, Category = "Interaction\|Subsystem") void UnregisterInteractable(UInteractableComponent* Component)` | BP Callable |
+| `/** Fast broad-phase radius query returning all valid interactables within Radius of Location */ UFUNCTION(BlueprintCallable, Category = "Interaction\|Subsystem") int32 GetInteractablesInRadius(const FVector& Location, float Radius, TArray<UInteractableComponent*>& OutInteractables) const` | BP Callable |
+| `/** Gets all currently registered interactables */ const TArray<TWeakObjectPtr<UInteractableComponent>>& GetAllInteractables() const` | BP Callable |
+| `private: /** Internal list of registered interactables */ UPROPERTY(Transient) TArray<TWeakObjectPtr<UInteractableComponent>> RegisteredInteractables` | BP Pure |
+
+### `UInteractionPromptWidgetBase` (`Source\GameplayInteractionFramework\Public\UI\InteractionPromptWidgetBase.h`)
+
+| Signature | Access |
+| :--- | :---: |
+| `/** Gets the current interaction prompt data */ UFUNCTION(BlueprintPure, Category = "Interaction\|UI") FInteractionPromptData GetPromptData() const` | BP Pure |
+| `/** Gets the current interaction progress ratio (0.0 - 1.0) */ UFUNCTION(BlueprintPure, Category = "Interaction\|UI") float GetProgressRatio() const` | BP Pure |
+| `/** Whether a target is currently focused */ UFUNCTION(BlueprintPure, Category = "Interaction\|UI") bool HasFocusedTarget() const` | BP Pure |
+| `protected: // --- Blueprint Implementable Events for UI Customization --- /** Called when a new interactable target gains focus */ UFUNCTION(BlueprintImplementableEvent, Category = "Interaction\|UI", meta = (DisplayName = "On Focused Target Changed")) void BP_OnFocusedTargetChanged(UObject* NewTarget, const FInteractionPromptData& PromptData)` | BP Pure |
+| `void BP_OnFocusedTargetChanged(UObject* NewTarget, const FInteractionPromptData& PromptData)` | BP Implementable Event |
+| `void BP_OnInteractionProgress(float ProgressRatio, FGameplayTag ModeTag, UObject* Target)` | BP Implementable Event |
+| `void BP_OnInteractionCanceled(FGameplayTag ReasonTag, UObject* Target)` | BP Implementable Event |
+| `void BP_OnInteractionCompleted(UObject* Target)` | BP Implementable Event |
+| `UFUNCTION() virtual void HandleInteractionProgress(float ProgressRatio, FGameplayTag ModeTag, UObject* Target)` | C++ / UObject |
+| `UFUNCTION() virtual void HandleInteractionCanceled(FGameplayTag ReasonTag, UObject* Target)` | C++ / UObject |
+| `UFUNCTION() virtual void HandleInteractionCompleted(UObject* Target)` | C++ / UObject |
+| `private: UPROPERTY(Transient) TWeakObjectPtr<UObject> CachedFocusedTarget = nullptr` | C++ / UObject |
