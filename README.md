@@ -6,11 +6,24 @@
 [![Tests](https://img.shields.io/badge/Tests-40%20Automated-brightgreen.svg)](docs/USER_GUIDE.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-gold.svg)](LICENSE)
 
+![GameplayInteractionFramework Banner](Resources/social-preview.png)
+
 ## Highlights
 - **Authoritative & Zero Multicast RPCs**: Atomic contention locks, TTL lease expiration, and `RepNotify` state sync.
 - **Hold Verification**: Latency-compensated hold anti-cheat validation and 3-phase async commit transactions.
 - **Persistence & Animation**: Cross-level persistence (`UInteractionPersistenceSubsystem`) and tag-driven animation notifies.
 - **Pre-Compiled Win64**: Drop-in `.dll` + `.modules` included with 40 headless automation tests.
+
+## How It Works
+
+```mermaid
+flowchart LR
+    Det["UInteractionDetectorComponent"] --> Score["Candidate Discovery & Scoring"]
+    Score --> Lock["Server Atomic Lock + TTL Lease"]
+    Lock --> Hold["Latency-Compensated Hold Check"]
+    Hold --> Commit["3-Phase Async Commit / Rollback"]
+    Commit --> Rep["RepNotify State Sync (Zero Multicast RPCs)"]
+```
 
 ## Quick Install
 1. Clone or extract into `Plugins/GameplayInteractionFramework/`.
@@ -20,6 +33,7 @@
 | Guide | Description |
 | :--- | :--- |
 | [docs/USER_GUIDE.md](docs/USER_GUIDE.md) | Full setup, detector/interactable usage, persistence, and testing |
+| [docs/API_REFERENCE.md](docs/API_REFERENCE.md) | Full C++ & Blueprint API reference (signatures, access & purpose) |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Lock protocol, replication model, and subsystems |
 | [CHANGELOG.md](CHANGELOG.md) | Version history |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to contribute, code style, and PR checklist |
