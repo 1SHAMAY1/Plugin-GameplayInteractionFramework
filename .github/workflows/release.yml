@@ -15,7 +15,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Package clean plugin archive
+      - name: Package clean UE 5.8 plugin archive
         run: |
           PLUGIN_NAME="${GITHUB_REPOSITORY#*/}"
           PLUGIN_NAME="${PLUGIN_NAME#Plugin-}"
@@ -24,12 +24,18 @@ jobs:
             --exclude='.git' \
             --exclude='.github' \
             --exclude='Intermediate' \
+            --exclude='Saved' \
             --exclude='*.pdb' \
+            --exclude='RELEASE_NOTES.md' \
+            --exclude='social-preview.png' \
+            --exclude='social-preview.svg' \
             ./ "dist/$PLUGIN_NAME/"
-          (cd dist && zip -r "../${PLUGIN_NAME}-${GITHUB_REF_NAME}.zip" "$PLUGIN_NAME")
+          (cd dist && zip -r "../${PLUGIN_NAME}-UE5.8-${GITHUB_REF_NAME}.zip" "$PLUGIN_NAME")
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          name: "${{ github.ref_name }}"
+          body_path: RELEASE_NOTES.md
           files: "*.zip"
-          generate_release_notes: true
+          generate_release_notes: false
