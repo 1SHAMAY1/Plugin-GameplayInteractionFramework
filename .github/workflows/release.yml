@@ -1,0 +1,35 @@
+﻿name: Release Plugin Package
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Package clean plugin archive
+        run: |
+          PLUGIN_NAME="${GITHUB_REPOSITORY#*/}"
+          PLUGIN_NAME="${PLUGIN_NAME#Plugin-}"
+          mkdir -p "dist/$PLUGIN_NAME"
+          rsync -av \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='Intermediate' \
+            --exclude='*.pdb' \
+            ./ "dist/$PLUGIN_NAME/"
+          (cd dist && zip -r "../${PLUGIN_NAME}-${GITHUB_REF_NAME}.zip" "$PLUGIN_NAME")
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: "*.zip"
+          generate_release_notes: true
